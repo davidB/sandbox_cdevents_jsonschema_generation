@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cdevents.dev/0.5.0/schema/pipelinerun-finished-event",
+  "description": "CDEvent for pipelinerun finished",
+  "type": "object",
+  "required": [
+    "context",
+    "subject"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "context": {
+      "type": "object",
+      "required": [
+        "specversion",
+        "id",
+        "source",
+        "type",
+        "timestamp"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "specversion": {
+          "type": "string",
+          "description": "Spec version, semver format"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Unique event identifier"
+        },
+        "source": {
+          "type": "string",
+          "format": "uri",
+          "minLength": 1,
+          "description": "URI identifying the event producer"
+        },
+        "type": {
+          "const": "dev.cdevents.pipelinerun.finished.0.5.0",
+          "description": "Fully qualified CDEvents type"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "RFC3339 event creation timestamp"
+        }
+      }
+    },
+    "subject": {
+      "type": "object",
+      "required": [
+        "id",
+        "type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Unique identifier of the subject"
+        },
+        "source": {
+          "type": "string",
+          "description": "Source of the subject, if different from event source"
+        },
+        "type": {
+          "const": "pipelineRun"
+        },
+        "content": {
+          "type": "object",
+          "required": [
+            "outcome"
+          ],
+          "properties": {
+            "pipelineName": {
+              "type": "string",
+              "description": "Human-readable name of the pipeline"
+            },
+            "url": {
+              "type": "string",
+              "description": "URL to the pipeline run details"
+            },
+            "outcome": {
+              "type": "string",
+              "enum": [
+                "success",
+                "failure",
+                "error"
+              ],
+              "description": "Final outcome of the pipeline run"
+            },
+            "errors": {
+              "type": "string",
+              "description": "Human-readable error description if outcome is not success"
+            }
+          }
+        }
+      }
+    }
+  }
+}

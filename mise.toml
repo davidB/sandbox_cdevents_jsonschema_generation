@@ -1,0 +1,8 @@
+[tools]
+cue = "latest"
+
+[tasks."gen:jsonschema"]
+run = "cue cmd gen ./meta/"
+
+# cue export ./samples/...
+# validate: cue vet ./samples/... ./meta/...
