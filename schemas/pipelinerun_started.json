@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://cdevents.dev/0.5.0/schema/repository-created-event",
-  "description": "CDEvent for repository created",
+  "$id": "https://cdevents.dev/0.5.1/schema/pipelinerun-started-event",
+  "description": "CDEvent for pipelinerun started",
   "type": "object",
   "required": [
     "context",
@@ -36,7 +36,7 @@
           "description": "URI identifying the event producer"
         },
         "type": {
-          "const": "dev.cdevents.repository.created.0.5.0",
+          "const": "dev.cdevents.pipelinerun.started.0.5.0",
           "description": "Fully qualified CDEvents type"
         },
         "timestamp": {
@@ -63,27 +63,16 @@
           "type": "string",
           "description": "Source of the subject, if different from event source"
         },
-        "type": {
-          "const": "repository"
-        },
         "content": {
           "type": "object",
           "properties": {
-            "name": {
+            "pipelineName": {
               "type": "string",
-              "description": "Repository name"
-            },
-            "owner": {
-              "type": "string",
-              "description": "Repository owner or organization"
+              "description": "Human-readable name of the pipeline"
             },
             "url": {
               "type": "string",
-              "description": "Clone URL"
-            },
-            "viewUrl": {
-              "type": "string",
-              "description": "Web view URL"
+              "description": "URL to the pipeline run details"
             }
           }
         }

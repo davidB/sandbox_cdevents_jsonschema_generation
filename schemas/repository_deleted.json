@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://cdevents.dev/0.5.0/schema/repository-deleted-event",
+  "$id": "https://cdevents.dev/0.5.1/schema/repository-deleted-event",
   "description": "CDEvent for repository deleted",
   "type": "object",
   "required": [
@@ -62,9 +62,6 @@
         "source": {
           "type": "string",
           "description": "Source of the subject, if different from event source"
-        },
-        "type": {
-          "const": "repository"
         },
         "content": {
           "type": "object",

@@ -2,7 +2,8 @@
 bun = "latest"
 
 [tasks."gen:jsonschema"]
-run = "bun run generate.ts"
-
-# cue export ./samples/...
-# validate: cue vet ./samples/... ./meta/...
+run = [
+  "bun install",
+  "bun run generate.ts --meta ../meta --output ../schemas",
+]
+dir = "tools"
