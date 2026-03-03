@@ -147,3 +147,10 @@ The issues are:
 Uses CUE only as a template engine to generate CDEvents JSON schemas. CUE's type system, constraint validation, and unification semantics are not actually leveraged — the code does string interpolation and object merging that any scriptinglanguage handles trivially.
 
 The cost: CUE requires a dedicated binary, a non-standard module system, and unfamiliar syntax. Contributors must learn `#Template & {_field: value}` unification, `cue cmd` tool subsystem, and `cue.mod/` layout — all to understand what amounts to "merge two JSON objects and write to a file."
+
+## Try 3: TS/JS + JSON fragments
+
+- JSON fragments are portable, editor-validated, and readable without the generator
+- TypeScript is "familiar"; object spread mirrors CUE unification at the level this project needs
+- (optional) Single-file Bun script: no node_modules, no build step, bun run generate.ts is the full invocation
+- Future goals (sample generation, markdown docs) are trivial to add with the same JSON fragments

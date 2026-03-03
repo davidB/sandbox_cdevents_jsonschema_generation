@@ -1,0 +1,46 @@
+{
+  "subjectType": "pipelineRun",
+  "contentVariants": {
+    "base": {
+      "type": "object",
+      "properties": {
+        "pipelineName": {
+          "type": "string",
+          "description": "Human-readable name of the pipeline"
+        },
+        "url": {
+          "type": "string",
+          "description": "URL to the pipeline run details"
+        }
+      }
+    },
+    "finished": {
+      "type": "object",
+      "required": ["outcome"],
+      "properties": {
+        "pipelineName": {
+          "type": "string",
+          "description": "Human-readable name of the pipeline"
+        },
+        "url": {
+          "type": "string",
+          "description": "URL to the pipeline run details"
+        },
+        "outcome": {
+          "type": "string",
+          "enum": ["success", "failure", "error"],
+          "description": "Final outcome of the pipeline run"
+        },
+        "errors": {
+          "type": "string",
+          "description": "Human-readable error description if outcome is not success"
+        }
+      }
+    }
+  },
+  "predicates": {
+    "queued": "base",
+    "started": "base",
+    "finished": "finished"
+  }
+}
